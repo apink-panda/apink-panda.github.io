@@ -3,183 +3,717 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apink Panda 粉絲自製網站</title>
-  <meta name="description" content="Apink 粉絲自製網站，收錄與 Apink 相關的程式工具與資料。">
+  <meta name="theme-color" content="#fff8fb">
+  <title>Apink Panda｜粉絲自製應援企劃與遊戲</title>
+  <meta name="description" content="Apink Panda 粉絲自製網站，收錄應援企劃、互動遊戲、回歸整理與粉熊專屬工具。">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans CJK TC', 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #222; background: #f9f9f9; }
-    
-    /* 導覽列 */
-    .navbar {
-      background: linear-gradient(135deg, #F88192 0%, #E85878 100%);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    :root {
+      --pink: #ed2f78;
+      --pink-dark: #c91f61;
+      --pink-soft: #ffe6f0;
+      --ink: #2b1731;
+      --muted: #756a79;
+      --line: rgba(78, 36, 67, 0.12);
+      --paper: #fff8fb;
+      --white: #ffffff;
+      --shadow: 0 20px 55px rgba(113, 43, 79, 0.11);
     }
-    .navbar-brand {
-      color: white;
-      font-size: 1.3rem;
-      font-weight: bold;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(255, 199, 221, 0.42), transparent 29rem),
+        radial-gradient(circle at 95% 26%, rgba(233, 215, 255, 0.45), transparent 27rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(78, 36, 67, 0.08);
+      background: rgba(255, 248, 251, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1240px, calc(100% - 40px));
+      height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       text-decoration: none;
     }
-    .navbar-nav {
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff75a8, var(--pink));
+      box-shadow: 0 8px 22px rgba(237, 47, 120, 0.28);
+      font-size: 0.72rem;
+      letter-spacing: -0.06em;
+    }
+
+    .nav-links {
       display: flex;
-      gap: 2rem;
+      align-items: center;
+      gap: 28px;
       list-style: none;
     }
-    .navbar-nav a {
-      color: white;
+
+    .nav-links a {
+      color: #5e4d62;
+      font-size: 0.92rem;
+      font-weight: 650;
       text-decoration: none;
-      font-size: 1rem;
-    }
-    .navbar-nav a:hover {
-      text-decoration: underline;
+      transition: color 180ms ease;
     }
 
-    /* 主要內容區 */
-    .main-content {
-      max-width: 1200px;
+    .nav-links a:hover {
+      color: var(--pink);
+    }
+
+    .hero {
+      width: min(1240px, calc(100% - 40px));
+      min-height: 390px;
       margin: 0 auto;
-      padding: 2rem;
-    }
-
-    /* 標題列 */
-    .header-section {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-    .header-section h1 {
-      font-size: 1.8rem;
-      font-weight: bold;
-    }
-
-    /* 專輯網格 - 修改重點：設定為固定 4 欄 */
-    .album-grid {
+      padding: 78px 0 66px;
       display: grid;
-      /* 修改：強制四欄，並在手機版自動調整 */
-      grid-template-columns: repeat(4, 1fr); 
-      gap: 1.5rem;
-      margin-top: 2rem;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 72px;
+      align-items: center;
     }
 
-    /* 響應式調整：螢幕太小時改為兩欄或一欄，避免擠壓 */
-    @media (max-width: 1024px) {
-      .album-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .album-grid { grid-template-columns: 1fr; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--pink-dark);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
 
-    .album-card {
-      background: white;
-      border-radius: 12px;
+    .eyebrow::before {
+      width: 28px;
+      height: 2px;
+      content: "";
+      background: currentColor;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin-top: 18px;
+      font-size: clamp(2.55rem, 5.4vw, 5.15rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.065em;
+    }
+
+    .hero h1 span {
+      color: var(--pink);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.13rem);
+    }
+
+    .hero-badge {
+      position: relative;
+      width: 294px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      justify-self: end;
+      border: 1px solid rgba(237, 47, 120, 0.17);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.68);
+      box-shadow: inset 0 0 0 20px rgba(255, 232, 241, 0.55), var(--shadow);
+    }
+
+    .hero-badge::before,
+    .hero-badge::after {
+      position: absolute;
+      content: "✦";
+      color: #f78ab4;
+      font-size: 1.1rem;
+    }
+
+    .hero-badge::before {
+      top: 22px;
+      left: 28px;
+    }
+
+    .hero-badge::after {
+      right: 22px;
+      bottom: 30px;
+      color: #bd8de1;
+    }
+
+    .badge-inner {
+      text-align: center;
+    }
+
+    .badge-year {
+      display: block;
+      color: var(--pink);
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.08em;
+    }
+
+    .badge-label {
+      display: block;
+      margin-top: 12px;
+      color: #5e4d62;
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.2em;
+    }
+
+    main {
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      transition: transform 0.2s, box-shadow 0.2s;
-      height: 100%; /* 確保卡片高度一致 */
+    }
+
+    .section {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 66px 0;
+    }
+
+    .featured-section {
+      width: 100%;
+      padding: 72px max(20px, calc((100% - 1240px) / 2));
+      background: rgba(255, 255, 255, 0.62);
+      border-block: 1px solid var(--line);
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .section-kicker {
+      margin-bottom: 7px;
+      color: var(--pink);
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 3vw, 2.65rem);
+      font-weight: 880;
+      line-height: 1.18;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading > p {
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      text-align: right;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-    }
-    .album-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    }
-    .album-cover {
-      width: 100%;
-      aspect-ratio: 1 / 1; /* 改為 1:1 正方形在 4 欄排版下較美觀 */
-      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .album-info {
-      padding: 1rem;
-      flex-grow: 1;
-    }
-    .album-title {
-      font-weight: bold;
-      margin-bottom: 0.3rem;
-      font-size: 1rem;
-    }
-    .album-artist {
-      color: #666;
-      font-size: 0.85rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 0 10px 35px rgba(87, 45, 68, 0.07);
+      text-decoration: none;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
     }
 
-    /* 頁尾 */
-    footer {
-      background: #f5f5f5;
-      text-align: center;
-      padding: 2rem;
-      margin-top: 3rem;
-      color: #666;
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(237, 47, 120, 0.28);
+      box-shadow: var(--shadow);
+    }
+
+    .project-card:focus-visible,
+    .brand:focus-visible,
+    .nav-links a:focus-visible {
+      outline: 3px solid rgba(237, 47, 120, 0.34);
+      outline-offset: 4px;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #f8edf2;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+    }
+
+    .project-card:hover .card-media img {
+      transform: scale(1.025);
+    }
+
+    .new-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 11px;
+      color: var(--white);
+      border-radius: 999px;
+      background: rgba(43, 23, 49, 0.84);
+      box-shadow: 0 6px 18px rgba(43, 23, 49, 0.2);
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.11em;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-body {
+      min-height: 196px;
+      padding: 22px 22px 20px;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .card-meta {
+      color: var(--pink-dark);
+      font-size: 0.72rem;
+      font-weight: 820;
+      letter-spacing: 0.08em;
+    }
+
+    .card-title {
+      margin-top: 7px;
+      font-size: 1.28rem;
+      font-weight: 850;
+      line-height: 1.34;
+      letter-spacing: -0.035em;
+    }
+
+    .card-description {
+      margin-top: 9px;
+      color: var(--muted);
       font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .card-link {
+      margin-top: auto;
+      padding-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+
+    .card-arrow {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      color: var(--pink);
+      border-radius: 50%;
+      background: var(--pink-soft);
+      font-size: 1.08rem;
+      transition: transform 220ms ease, color 220ms ease, background 220ms ease;
+    }
+
+    .project-card:hover .card-arrow {
+      color: var(--white);
+      background: var(--pink);
+      transform: translateX(2px);
+    }
+
+    .more-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .more-grid .project-card {
+      display: grid;
+      grid-template-columns: minmax(210px, 43%) minmax(0, 1fr);
+    }
+
+    .more-grid .card-media {
+      height: 100%;
+      min-height: 230px;
+      aspect-ratio: auto;
+      border-right: 1px solid var(--line);
+      border-bottom: 0;
+    }
+
+    .more-grid .card-body {
+      min-height: 230px;
+    }
+
+    .site-footer {
+      width: min(1240px, calc(100% - 40px));
+      margin: 10px auto 0;
+      padding: 32px 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 5px var(--pink-soft);
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 230px;
+        gap: 36px;
+      }
+
+      .hero-badge {
+        width: 220px;
+      }
+
+      .badge-year {
+        font-size: 3.4rem;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-grid .project-card:first-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.82fr);
+      }
+
+      .project-grid .project-card:first-child .card-media {
+        height: 100%;
+        min-height: 260px;
+        aspect-ratio: auto;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+      }
+
+      .more-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        width: min(100% - 28px, 1240px);
+        height: 64px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links li:first-child {
+        display: none;
+      }
+
+      .hero {
+        width: min(100% - 32px, 1240px);
+        min-height: auto;
+        padding: 58px 0 54px;
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 13vw, 4.2rem);
+      }
+
+      .hero-badge {
+        display: none;
+      }
+
+      .section,
+      .featured-section {
+        width: 100%;
+        padding: 54px 16px;
+      }
+
+      .section-heading {
+        margin-bottom: 24px;
+        display: block;
+      }
+
+      .section-heading > p {
+        margin-top: 10px;
+        text-align: left;
+      }
+
+      .project-grid,
+      .more-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .project-grid .project-card:first-child,
+      .more-grid .project-card {
+        display: flex;
+      }
+
+      .project-grid .project-card:first-child .card-media,
+      .more-grid .card-media {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .card-body,
+      .more-grid .card-body {
+        min-height: 0;
+        padding: 20px;
+      }
+
+      .site-footer {
+        width: min(100% - 32px, 1240px);
+        padding: 28px 0 34px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <nav class="navbar">
-    <a href="index.html" class="navbar-brand">Apink Panda</a>
-    <ul class="navbar-nav">
-      <li><a href="index.html">首頁</a></li>
-      <li><a href="about.html">關於</a></li>
-    </ul>
-  </nav>
-
-  <div class="main-content">
-    <div class="header-section">
-      <h1>Apink 粉絲遊戲工具</h1>
-    </div>
-
-    <div class="album-grid">
-      
-      <a href="https://apink-panda.com/apink_8th_concert/" style="text-decoration: none; color: inherit;">
-        <div class="album-card">
-          <div class="album-cover" style="background: url('https://apink-panda.com/8th_concert_cover.png') center/cover no-repeat;"></div>
-          <div class="album-info">
-            <div class="album-title">演唱會推坑整理</div>
-            <div class="album-artist">Apink The Origin Concert</div>
-          </div>
-        </div>
+  <header class="site-header">
+    <nav class="nav" aria-label="主要導覽">
+      <a class="brand" href="index.html" aria-label="Apink Panda 首頁">
+        <span class="brand-mark" aria-hidden="true">AP</span>
+        <span>Apink Panda</span>
       </a>
+      <ul class="nav-links">
+        <li><a href="#projects">2026 企劃</a></li>
+        <li><a href="#more-projects">更多作品</a></li>
+        <li><a href="about.html">關於</a></li>
+      </ul>
+    </nav>
+  </header>
 
-      <a href="https://apink-panda.com/mini_11_relove/" style="text-decoration: none; color: inherit;">
-        <div class="album-card">
-          <div class="album-cover" style="background: url('https://apink-panda.com/mini_11_relove.png') center/cover no-repeat;"></div>
-          <div class="album-info">
-            <div class="album-title">Apink回歸整理</div>
-            <div class="album-artist">多國語言動態更新版本</div>
-          </div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Apink × Panda</p>
+        <h1 id="hero-title">把每一次應援，<br>做成<span>一起玩的回憶。</span></h1>
+        <p class="hero-copy">收錄由 Panda 製作的應援企劃、互動遊戲與回歸整理。從高雄 K-Wave 到台北大巨蛋，一起為 Apink 留下粉紅色的夏天。</p>
+      </div>
+      <div class="hero-badge" aria-hidden="true">
+        <div class="badge-inner">
+          <span class="badge-year">2026</span>
+          <span class="badge-label">PANDA PROJECTS</span>
         </div>
-      </a>
+      </div>
+    </section>
 
-      <a href="https://apink-panda.com/solution_card/" style="text-decoration: none; color: inherit;">
-        <div class="album-card">
-          <div class="album-cover" style="background: url('https://apink-panda.com/solution_card.png') center/cover no-repeat;"></div>
-          <div class="album-info">
-            <div class="album-title">2026 年曆解答卡遊戲</div>
-            <div class="album-artist">Season Greeting - Panda版本</div>
-          </div>
+    <section class="featured-section" id="projects" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Now Playing</p>
+          <h2 id="featured-title">2026 應援企劃</h2>
         </div>
-      </a>
+        <p>三個全新企劃，從抽獎任務、棒球應援到 15 週年幸運遊戲，現在就選一個加入。</p>
+      </div>
 
-      <a href="https://apink-panda.com/panda_player/" style="text-decoration: none; color: inherit;">
-        <div class="album-card">
-          <div class="album-cover" style="background: url('https://apink-panda.com/panda_player.png') center/cover no-repeat;"></div>
-          <div class="album-info">
-            <div class="album-title">粉熊回歸劇透播放器</div>
-            <div class="album-artist">Panda Player</div>
+      <div class="project-grid">
+        <a class="project-card" href="https://apink-panda.com/kwave2026/" aria-label="開啟 2026 K-Wave 應援抽獎">
+          <div class="card-media">
+            <img src="kwave2026.png" width="1265" height="712" alt="2026 K-Wave 應援抽獎網站畫面">
+            <span class="new-pill">NEW · 2026</span>
           </div>
+          <div class="card-body">
+            <p class="card-meta">高雄 K-WAVE · 應援抽獎</p>
+            <h3 class="card-title">2026 K-Wave 應援抽獎</h3>
+            <p class="card-description">完成 Panda 任務取得抽獎序號，探索雙面圓扇與粉絲自製應援物。</p>
+            <span class="card-link">開啟企劃 <span class="card-arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="project-card" href="https://apink-panda.com/taipeidome2026" aria-label="開啟 2026 台北大巨蛋賽後表演應援棒球遊戲">
+          <div class="card-media">
+            <img src="taipeidome2026.png" width="1265" height="712" alt="2026 台北大巨蛋應援棒球遊戲畫面">
+            <span class="new-pill">NEW · GAME</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">台北大巨蛋 · 棒球遊戲</p>
+            <h3 class="card-title">2026 賽後表演應援棒球遊戲</h3>
+            <p class="card-description">揮棒挑戰排行榜，為 Apink 的大巨蛋賽後演出熱身應援。</p>
+            <span class="card-link">開始挑戰 <span class="card-arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="project-card" href="https://apink-panda.com/taipeidome2026/fish" aria-label="開啟 Apink 15 週年明太魚幸運遊戲">
+          <div class="card-media">
+            <img src="fish15.png" width="1265" height="712" alt="Apink 15 週年明太魚幸運遊戲畫面">
+            <span class="new-pill">NEW · 15TH</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">APINK 15 週年 · 幸運遊戲</p>
+            <h3 class="card-title">15 週年明太魚幸運遊戲</h3>
+            <p class="card-description">抓準時機釣起幸運明太魚，蒐集五位成員圖鑑與 15 週年祝福。</p>
+            <span class="card-link">開始釣魚 <span class="card-arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="more-projects" aria-labelledby="more-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Panda Archive</p>
+          <h2 id="more-title">更多粉熊作品</h2>
         </div>
-      </a>
+        <p>回顧過往的演唱會整理、回歸專頁，以及為 Panda 打造的小工具。</p>
+      </div>
 
-    </div> </div>
+      <div class="more-grid">
+        <a class="project-card" href="https://apink-panda.com/solution_card/" aria-label="開啟 2026 年曆解答卡遊戲">
+          <div class="card-media">
+            <img src="solution_card.png" width="836" height="398" loading="lazy" alt="2026 年曆解答卡遊戲畫面">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">SEASON'S GREETINGS</p>
+            <h3 class="card-title">2026 年曆解答卡遊戲</h3>
+            <p class="card-description">Season's Greetings 解答卡的 Panda 專屬版本。</p>
+            <span class="card-link">查看作品 <span class="card-arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
 
-  <footer>
-    <p>© 2025 Apink Panda 粉絲自製網站 - 為粉紅熊貓而生</p>
+        <a class="project-card" href="https://apink-panda.com/apink_8th_concert/" aria-label="開啟 Apink The Origin 演唱會推坑整理">
+          <div class="card-media">
+            <img src="8th_concert_cover.png" width="1378" height="614" loading="lazy" alt="Apink The Origin 演唱會推坑整理畫面">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">THE ORIGIN CONCERT</p>
+            <h3 class="card-title">演唱會推坑整理</h3>
+            <p class="card-description">為想認識 Apink 演唱會魅力的 Panda 整理重點內容。</p>
+            <span class="card-link">查看作品 <span class="card-arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="project-card" href="https://apink-panda.com/mini_11_relove/" aria-label="開啟 Apink 迷你十一輯回歸整理">
+          <div class="card-media">
+            <img src="mini_11_relove.png" width="1354" height="674" loading="lazy" alt="Apink 迷你十一輯回歸整理畫面">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">MINI 11 · RE:LOVE</p>
+            <h3 class="card-title">Apink 回歸整理</h3>
+            <p class="card-description">多國語言、持續更新的回歸資訊專頁。</p>
+            <span class="card-link">查看作品 <span class="card-arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="project-card" href="https://apink-panda.com/panda_player/" aria-label="開啟粉熊回歸劇透播放器">
+          <div class="card-media">
+            <img src="panda_player.png" width="2042" height="1352" loading="lazy" alt="粉熊回歸劇透播放器畫面">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">PANDA PLAYER</p>
+            <h3 class="card-title">粉熊回歸劇透播放器</h3>
+            <p class="card-description">為回歸等待期製作的互動式劇透播放器。</p>
+            <span class="card-link">開啟播放器 <span class="card-arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Apink Panda 粉絲自製網站</p>
+    <p class="footer-note"><span class="footer-dot" aria-hidden="true"></span>為粉紅熊貓而生，與官方主辦單位無關。</p>
   </footer>
 </body>
 </html>

@@ -70,12 +70,14 @@
   const cues = getKaraokeCues(song);
   const lyrics = cues.length ? document.createElement("karaoke-lyrics") : null;
   if (lyrics) {
-    if (song.timingNote) {
+    const isLocalPreview = location.protocol === "file:" ||
+      ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+    if (isLocalPreview && song.timingNote) {
       const note = document.getElementById("timing-note");
       note.textContent = song.timingNote;
       note.hidden = false;
     }
-    lyrics.setSong({ ...song, cues });
+    lyrics.setSong({ ...song, cues }, isLocalPreview);
     practice.append(lyrics);
   } else {
     document.getElementById("pending-lyrics").hidden = false;

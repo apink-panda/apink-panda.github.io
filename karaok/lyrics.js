@@ -19,6 +19,7 @@
           #phonetic { color: var(--accent); font-size: 1.125rem; }
           #translation, #next { margin: 5px 0; }
           footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+          #timing-controls { display: contents; }
           button { min-height: 36px; border: 1px solid #fff5; border-radius: 18px; background: #fff1; color: #fff; padding: 4px 12px; font: inherit; font-size: .875rem; cursor: pointer; }
           button:hover, button[aria-pressed="true"] { background: #fff2; }
           button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -32,9 +33,7 @@
           <footer>
             <button id="phon" aria-pressed="true">空耳</button>
             <button id="trans" aria-pressed="true">繁中</button>
-            <button id="early">提前 0.1 秒</button>
-            <button id="reset" title="恢復此版本的預設時間">0.0 秒</button>
-            <button id="late">延後 0.1 秒</button>
+            <span id="timing-controls"></span>
           </footer>
         </section>`;
       this.parts = Object.fromEntries(["time", "current", "phonetic", "translation", "next"].map(id => [id, root.getElementById(id)]));
@@ -48,18 +47,26 @@
           button.setAttribute("aria-pressed", String(!target.hidden));
         };
       }
-      this.offsetButton = root.getElementById("reset");
-      for (const [id, delta] of [["early", -100], ["reset", 0], ["late", 100]]) {
-        root.getElementById(id).onclick = () => {
-          this.setOffset(delta ? this.offset + delta : this.defaultOffset);
-          this.update();
-        };
-      }
     }
 
-    setSong(song) {
+    setSong(song, showTimingControls = false) {
       this.cues = song.cues;
       this.defaultOffset = Math.round((song.lyricOffsetSeconds ?? 0) * 1000);
+      const root = this.shadowRoot;
+      root.getElementById("timing-controls").innerHTML = showTimingControls ? `
+        <button id="early">提前 0.1 秒</button>
+        <button id="reset" title="恢復此版本的預設時間"></button>
+        <button id="late">延後 0.1 秒</button>
+      ` : "";
+      this.offsetButton = root.getElementById("reset");
+      if (this.offsetButton) {
+        for (const [id, delta] of [["early", -100], ["reset", 0], ["late", 100]]) {
+          root.getElementById(id).onclick = () => {
+            this.setOffset(delta ? this.offset + delta : this.defaultOffset);
+            this.update();
+          };
+        }
+      }
       this.setOffset(this.defaultOffset);
       this.renderedCue = null;
       this.render(0);
@@ -67,6 +74,7 @@
 
     setOffset(milliseconds) {
       this.offset = milliseconds;
+      if (!this.offsetButton) return;
       const direction = milliseconds < 0 ? "提前 " : milliseconds > 0 ? "延後 " : "";
       const seconds = (Math.abs(milliseconds) / 1000).toLocaleString("zh-TW", {
         minimumFractionDigits: 1,

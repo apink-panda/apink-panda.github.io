@@ -1,5 +1,6 @@
 (() => {
-  const songId = new URLSearchParams(location.search).get("song");
+  const params = new URLSearchParams(location.search);
+  const songId = params.get("song");
   const song = karaokeSongs.find(entry => entry.id === songId);
   if (!song) {
     document.getElementById("missing").hidden = false;
@@ -10,12 +11,47 @@
   document.getElementById("song-title").textContent = song.title;
   document.getElementById("song-meta").textContent = [song.artist, song.album, song.version].filter(Boolean).join(" · ");
 
+  const playlistId = params.get("playlist");
+  const playlist = playlistId && getKaraokePlaylists(params.get("view")).find(entry => entry.id === playlistId);
+  const tracks = playlist?.tracks ?? [];
+  const requestedIndex = Number(params.get("position")) - 1;
+  const isCurrentSong = version => version.id === song.id;
+  const playlistIndex = tracks[requestedIndex]?.some(isCurrentSong)
+    ? requestedIndex
+    : tracks.findIndex(versions => versions.some(isCurrentSong));
+  const autoplay = playlistIndex >= 0 && params.get("autoplay") === "1";
+  let nextUrl;
+  if (playlistIndex >= 0) {
+    const { title } = playlist;
+    document.getElementById("catalog-back").href = "./?" + new URLSearchParams({
+      view: playlist.type,
+      playlist: playlist.id,
+    });
+    document.getElementById("playlist-position").textContent = title + " · 第 " + (playlistIndex + 1) + " 首／共 " + tracks.length + " 首";
+    document.getElementById("practice-playlist").hidden = false;
+    for (const [id, index, direction] of [
+      ["playlist-previous", playlistIndex - 1, "上一首"],
+      ["playlist-next", playlistIndex + 1, "下一首"],
+    ]) {
+      const target = tracks[index]?.[0];
+      if (!target) continue;
+      const link = document.getElementById(id);
+      link.href = karaokePracticeUrl(target, playlist, index, autoplay);
+      link.setAttribute("aria-label", direction + " " + target.title);
+      link.hidden = false;
+      if (id === "playlist-next") nextUrl = link.href;
+    }
+  }
+
   const versions = song.trackId ? karaokeSongs.filter(entry => entry.trackId === song.trackId) : [song];
   if (versions.length > 1) {
     const nav = document.getElementById("practice-versions");
-    for (const version of versions) {
+    for (const version of versions.sort(compareKaraokeVersions)) {
       const link = document.createElement("a");
-      link.href = "practice.html?song=" + encodeURIComponent(version.id);
+      const inPlaylist = playlistIndex >= 0 && tracks[playlistIndex].some(entry => entry.id === version.id);
+      link.href = inPlaylist
+        ? karaokePracticeUrl(version, playlist, playlistIndex, autoplay)
+        : karaokePracticeUrl(version);
       link.textContent = version.version || "練唱版";
       if (version.id === song.id) link.setAttribute("aria-current", "page");
       nav.append(link);
@@ -31,14 +67,15 @@
   document.getElementById("youtube-link").href = "https://www.youtube.com/watch?v=" + song.youtubeId;
 
   const practice = document.getElementById("practice");
-  const lyrics = song.cues.length ? document.createElement("karaoke-lyrics") : null;
+  const cues = getKaraokeCues(song);
+  const lyrics = cues.length ? document.createElement("karaoke-lyrics") : null;
   if (lyrics) {
     if (song.timingNote) {
       const note = document.getElementById("timing-note");
       note.textContent = song.timingNote;
       note.hidden = false;
     }
-    lyrics.setSong(song);
+    lyrics.setSong({ ...song, cues });
     practice.append(lyrics);
   } else {
     document.getElementById("pending-lyrics").hidden = false;
@@ -51,6 +88,7 @@
   const embedUrl = new URL("https://www.youtube.com/embed/" + song.youtubeId);
   embedUrl.searchParams.set("enablejsapi", "1");
   embedUrl.searchParams.set("playsinline", "1");
+  if (autoplay) embedUrl.searchParams.set("autoplay", "1");
 
   const isWebPage = ["http:", "https:"].includes(window.location.protocol);
   if (isWebPage) embedUrl.searchParams.set("origin", window.location.origin);
@@ -75,6 +113,12 @@
             lyrics.update();
           }
           status.textContent = "";
+        },
+        onStateChange(event) {
+          if (autoplay && nextUrl && event.data === window.YT.PlayerState.ENDED) window.location.assign(nextUrl);
+        },
+        onAutoplayBlocked() {
+          status.textContent = "請按影片的播放鍵繼續這份清單。";
         },
         onError(event) {
           window.clearTimeout(waiting);

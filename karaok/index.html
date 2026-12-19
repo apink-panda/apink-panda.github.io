@@ -8,9 +8,10 @@
   <title>卡拉 OK 練唱歌單｜Apink Panda</title>
   <link rel="canonical" href="https://apink-panda.com/karaok/">
   <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="style.css?v=b94ff6f">
-  <script defer src="songs.js?v=b94ff6f"></script>
-  <script defer src="catalog.js?v=b94ff6f"></script>
+  <link rel="stylesheet" href="style.css?v=20261219-4">
+  <script defer src="songs.js?v=20261219-4"></script>
+  <script defer src="playlists.js?v=20261219-4"></script>
+  <script defer src="catalog.js?v=20261219-4"></script>
 </head>
 <body class="karaoke-page">
   <a class="skip-link" href="#main">跳至內容</a>
@@ -30,12 +31,16 @@
       <p>選一首歌，跟著影片和同步歌詞練唱。繁中空耳與翻譯可各自開關。</p>
     </header>
 
-    <div class="filters">
+    <nav class="playlist-tabs" aria-label="播放清單分類">
+      <a href="./" id="album-tab" aria-current="page">專輯清單</a>
+      <a href="?view=concert" id="concert-tab">演唱會清單</a>
+    </nav>
+    <div class="filters" id="filters">
       <label for="search">搜尋歌曲
         <input id="search" type="search" placeholder="歌名、歌手、專輯或版本" autocomplete="off">
       </label>
-      <label for="album">專輯
-        <select id="album"><option value="">全部專輯</option></select>
+      <label for="playlist-filter"><span id="playlist-filter-label">專輯</span>
+        <select id="playlist-filter"><option value="">全部專輯</option></select>
       </label>
     </div>
     <p id="result-count" class="karaoke-meta" role="status"></p>

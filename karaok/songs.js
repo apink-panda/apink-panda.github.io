@@ -1,6 +1,7 @@
 // 每個練唱版本使用唯一 id。新增項目後，歌單與專輯篩選會自動收錄。
-// 同一首歌的不同影片共用 trackId 和發行專輯，各自保留 youtubeId、theme 與 cues。
-// 尚未完成對時的影片保留空的 cues 陣列。
+// 同一首歌的不同影片共用 trackId 和發行專輯，官方 MV 設為 primary: true。
+// 其他版本可省略 cues 以沿用官方 MV 時間軸；獨立對時的版本可提供自己的 cues。
+// lyricOffsetSeconds 為該版本的預設偏移，負數提前，正數延後；空的 cues 表示待對時。
 // cover 可省略，歌單會嘗試顯示指定影片的 YouTube 縮圖。
 
 // 官方 MV 依影片字幕對時。現場版依舞台畫面上的歌詞估算逐句時間。
@@ -74,6 +75,7 @@ globalThis.karaokeSongs = [
     "title": "Christmas Candlelight",
     "artist": "Apink",
     "album": "2026 Winter With Us: Christmas Recipe",
+    "trackNumber": 2,
     "version": "it's Live · Band LIVE",
     "youtubeId": "kFUSQpUmT-Y",
     "cover": "christmas-candlelight.webp",
@@ -132,6 +134,7 @@ globalThis.karaokeSongs = [
     "title": "Christmas Recipe",
     "artist": "Apink、Whee In、HUI",
     "album": "2026 Winter With Us: Christmas Recipe",
+    "trackNumber": 1,
     "version": "官方 MV",
     "youtubeId": "kdQsPNkrIEI",
     "aliases": [
@@ -192,9 +195,11 @@ globalThis.karaokeSongs = [
   {
     "id": "apink-love-me-more-mv",
     "trackId": "apink-love-me-more",
+    "primary": true,
     "title": "Love Me More",
     "artist": "Apink",
     "album": "RE : LOVE",
+    "trackNumber": 1,
     "version": "官方 MV",
     "youtubeId": "y2os26sMjOg",
     "aliases": ["에이핑크", "RE:LOVE"],
@@ -216,6 +221,7 @@ globalThis.karaokeSongs = [
     "version": "it’s Live · Band LIVE",
     "youtubeId": "iL0jeKQqQNk",
     "aliases": ["에이핑크", "RE:LOVE", "it's live", "樂團現場版"],
+    "lyricOffsetSeconds": -0.8,
     "timingNote": "依現場畫面上的歌詞估算時間，練唱時可用 0.1 秒按鈕微調。",
     "theme": {
       "glow": "#793563",
@@ -226,3 +232,13 @@ globalThis.karaokeSongs = [
     "cues": loveMeMoreCues("live")
   }
 ];
+
+function compareKaraokeVersions(first, second) {
+  return Number(Boolean(second.primary)) - Number(Boolean(first.primary));
+}
+
+function getKaraokeCues(song) {
+  if (song.cues) return song.cues;
+  const primary = song.trackId && karaokeSongs.find(entry => entry.trackId === song.trackId && entry.primary);
+  return primary?.cues ?? [];
+}

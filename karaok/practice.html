@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#1b1429">
   <title>卡拉 OK 練唱｜Apink Panda</title>
   <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="style.css?v=b94ff6f">
-  <script defer src="songs.js?v=b94ff6f"></script>
-  <script defer src="lyrics.js"></script>
-  <script defer src="player.js?v=b94ff6f"></script>
+  <link rel="stylesheet" href="style.css?v=20261219-4">
+  <script defer src="songs.js?v=20261219-4"></script>
+  <script defer src="playlists.js?v=20261219-4"></script>
+  <script defer src="lyrics.js?v=20261219-3"></script>
+  <script defer src="player.js?v=20261219-4"></script>
 </head>
 <body class="karaoke-page">
   <a class="skip-link" href="#main">跳至內容</a>
@@ -19,7 +20,7 @@
         <span class="brand-mark" aria-hidden="true">✿</span>
         <span>Apink <span class="brand-accent">Panda</span></span>
       </a>
-      <a class="nav-back" href="./"><span aria-hidden="true">←</span> 回練唱歌單</a>
+      <a class="nav-back" id="catalog-back" href="./"><span aria-hidden="true">←</span> 回練唱歌單</a>
     </nav>
   </header>
 
@@ -28,6 +29,11 @@
     <div id="practice" hidden>
       <h1 id="song-title"></h1>
       <p class="karaoke-meta" id="song-meta"></p>
+      <nav class="practice-playlist" id="practice-playlist" aria-label="播放清單" hidden>
+        <p id="playlist-position" class="karaoke-meta"></p>
+        <a class="playlist-control" id="playlist-previous" hidden>← 上一首</a>
+        <a class="playlist-control" id="playlist-next" hidden>下一首 →</a>
+      </nav>
       <nav class="practice-versions" id="practice-versions" aria-label="同一首歌的影片版本" hidden></nav>
       <div class="video-frame">
         <iframe id="youtube-player" title="YouTube"

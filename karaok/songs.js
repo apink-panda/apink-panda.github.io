@@ -1,5 +1,73 @@
 // 每個練唱版本使用唯一 id。新增項目後，歌單與專輯篩選會自動收錄。
+// 同一首歌的不同影片共用 trackId 和發行專輯，各自保留 youtubeId、theme 與 cues。
+// 尚未完成對時的影片保留空的 cues 陣列。
 // cover 可省略，歌單會嘗試顯示指定影片的 YouTube 縮圖。
+
+// 官方 MV 依影片字幕對時。現場版依舞台畫面上的歌詞估算逐句時間。
+const loveMeMoreLyrics = [
+  { mv: { start: 14, end: 17 }, live: { start: 14, end: 17 }, text: "Oh", phonetic: "", translation: "喔" },
+  { mv: { start: 21, end: 25 }, live: { start: 21, end: 25 }, text: "Oh baby", phonetic: "", translation: "喔，寶貝" },
+
+  { mv: { start: 40 }, live: { start: 40 }, text: "너의 두 눈 속에 내가 가득할 땐", phonetic: "諾欸 杜 努恩 搜給 內嘎 嘎德卡爾 代恩", translation: "當你眼裡滿滿都是我" },
+  { mv: { start: 44 }, live: { start: 44 }, text: "세상을 다 가진 듯한 기분 yeah", phonetic: "塞桑額爾 達 嘎津 德坦 基奔 yeah", translation: "就像擁有了全世界 yeah" },
+  { mv: { start: 49 }, live: { start: 49 }, text: "벅찬 설렘 속에 또다시 꿈꾸곤 해 ooh", phonetic: "波克燦 瑟雷姆 搜給 豆達希 咕姆咕貢 黑 ooh", translation: "在滿溢的心動裡，我又做起了夢 ooh" },
+  { mv: { start: 55 }, live: { start: 54.5 }, text: "끝이 없는 너란 꿈", phonetic: "克七 歐姆嫩 諾蘭 咕姆", translation: "你是我做不完的夢" },
+
+  { mv: { start: 58 }, live: { start: 57.5 }, text: "사랑이라는 소중한 마음", phonetic: "撒朗伊拉嫩 搜中韓 馬恩", translation: "那份叫做愛的珍貴心意" },
+  { mv: { start: 63 }, live: { start: 62.5 }, text: "너 아니면 몰라", phonetic: "諾 阿尼勉 摩拉", translation: "如果沒有你，我也不會懂" },
+  { mv: { start: 64 }, live: { start: 64 }, text: "그저 흘러가 버릴 감정일 뿐야", phonetic: "克啾 呵漏嘎 波里爾 甘炯伊爾 布尼呀", translation: "只會是轉眼就流逝的感情" },
+  { mv: { start: 67 }, live: { start: 67 }, text: "넌 날 깨워내", phonetic: "諾恩 那爾 給窩內", translation: "你喚醒了我" },
+  { mv: { start: 69 }, live: { start: 69 }, text: "늘 새롭게 가슴 뛰게 해 you’re mine", phonetic: "訥爾 塞洛給 嘎森姆 堆給 黑 you’re mine", translation: "每一次都讓我重新心動，you’re mine" },
+  { mv: { start: 74 }, live: { start: 73.5 }, text: "너만이 내 답인 거야", phonetic: "諾馬尼 內 達賓 勾呀", translation: "只有你是我的答案" },
+
+  { mv: { start: 76 }, live: { start: 76.5 }, text: "영원은 없다 해도 yeah", phonetic: "永沃嫩 歐普搭 黑豆 yeah", translation: "就算有人說沒有永遠 yeah" },
+  { mv: { start: 81 }, live: { start: 81.5 }, text: "믿지 않을 거라고", phonetic: "密基 阿訥爾 勾拉勾", translation: "我也不會相信" },
+
+  { mv: { start: 84 }, live: { start: 83.5 }, text: "Baby 처음 느낌 그대로 늘 love me more", phonetic: "Baby 邱恩姆 訥金姆 克代洛 訥爾 love me more", translation: "寶貝，帶著最初的心動，一直再多愛我一點" },
+  { mv: { start: 89 }, live: { start: 88.5 }, text: "시간이 흘러도 난 여전히 너야", phonetic: "希嘎尼 呵漏豆 南 唷炯希 諾呀", translation: "就算時光流逝，我心裡依然是你" },
+  { mv: { start: 94 }, live: { start: 93.5 }, text: "Oh baby 멎지 않을 꿈결처럼 love me more", phonetic: "Oh baby 默基 阿訥爾 咕姆給爾 秋隆 love me more", translation: "喔，寶貝，像一場不會停下的夢，再多愛我一點" },
+  { mv: { start: 98 }, live: { start: 98.5 }, text: "영원히 계속될 꿈인 듯이", phonetic: "永沃恩希 給搜克堆爾 咕民 德希", translation: "就像一場會永遠延續的夢" },
+
+  { mv: { start: 103 }, live: { start: 102.5 }, text: "이대로만 love me more", phonetic: "伊代洛曼 love me more", translation: "就這樣，再多愛我一點" },
+  { mv: { start: 105 }, live: { start: 105 }, text: "영원토록 love me more", phonetic: "永沃恩托洛克 love me more", translation: "直到永遠，再多愛我一點" },
+  { mv: { start: 108 }, live: { start: 107 }, text: "Ooh love me more", phonetic: "", translation: "喔，再多愛我一點" },
+  { mv: { start: 110 }, live: { start: 109.5 }, text: "지금처럼 love forever", phonetic: "基根姆秋隆 love forever", translation: "像現在這樣，永遠相愛" },
+
+  { mv: { start: 113 }, live: { start: 112.5 }, text: "Love me more", phonetic: "", translation: "再多愛我一點" },
+  { mv: { start: 114 }, live: { start: 114 }, text: "이대로만 love me more", phonetic: "伊代洛曼 love me more", translation: "就這樣，再多愛我一點" },
+  { mv: { start: 116, end: 120 }, live: { start: 116, end: 120 }, text: "영원히 계속될 꿈인 듯이", phonetic: "永沃恩希 給搜克堆爾 咕民 德希", translation: "就像一場會永遠延續的夢" },
+
+  { mv: { start: 122 }, live: { start: 122.5 }, text: "너로 인해 핀 채 마주했던 이 세상", phonetic: "諾洛 因黑 拼 切 馬朱黑東 伊 塞桑", translation: "我因你而綻放，又遇見了這個世界" },
+  { mv: { start: 127 }, live: { start: 127 }, text: "이토록 날 빛낸 너의 그 사랑 넌 알까", phonetic: "伊托龍 那爾 賓內恩 諾欸 克 撒朗 諾恩 阿爾嘎", translation: "你的愛讓我如此耀眼，你知道嗎？" },
+  { mv: { start: 131 }, live: { start: 131.5 }, text: "네가 있어 완성되는 이 순간", phonetic: "尼嘎 伊搜 完松堆嫩 伊 順甘", translation: "因為有你，這一刻才完整" },
+  { mv: { start: 136 }, live: { start: 135.5 }, text: "너에게도 속삭여 주고 싶어", phonetic: "諾欸給豆 搜克撒ㄍㄧㄜ 朱勾 希波", translation: "我也想輕聲說給你聽" },
+
+  { mv: { start: 140 }, live: { start: 140 }, text: "영원은 없다 해도 yeah", phonetic: "永沃嫩 歐普搭 黑豆 yeah", translation: "就算有人說沒有永遠 yeah" },
+  { mv: { start: 145 }, live: { start: 144.5 }, text: "믿지 않을 거라고 baby yeah", phonetic: "密基 阿訥爾 勾拉勾 baby yeah", translation: "我也不會相信，寶貝 yeah" },
+
+  { mv: { start: 149 }, live: { start: 149 }, text: "처음 느낌 그대로 늘 love me more", phonetic: "邱恩姆 訥金姆 克代洛 訥爾 love me more", translation: "帶著最初的心動，一直再多愛我一點" },
+  { mv: { start: 153 }, live: { start: 153.5 }, text: "시간이 흘러도 난 여전히 너야", phonetic: "希嘎尼 呵漏豆 南 唷炯希 諾呀", translation: "就算時光流逝，我心裡依然是你" },
+  { mv: { start: 158 }, live: { start: 158 }, text: "Oh baby 멎지 않을 꿈결처럼 love me more", phonetic: "Oh baby 默基 阿訥爾 咕姆給爾 秋隆 love me more", translation: "喔，寶貝，像一場不會停下的夢，再多愛我一點" },
+  { mv: { start: 162 }, live: { start: 162.5 }, text: "영원히 계속될 꿈인 듯이", phonetic: "永沃恩希 給搜克堆爾 咕民 德希", translation: "就像一場會永遠延續的夢" },
+
+  { mv: { start: 167, end: 170.5 }, live: { start: 167, end: 169.5 }, text: "이대로만 love me more", phonetic: "伊代洛曼 love me more", translation: "就這樣，再多愛我一點" },
+
+  { mv: { start: 176 }, live: { start: 175.5 }, text: "이대로만 love me more", phonetic: "伊代洛曼 love me more", translation: "就這樣，再多愛我一點" },
+  { mv: { start: 178 }, live: { start: 178 }, text: "영원토록 love me more", phonetic: "永沃恩托洛克 love me more", translation: "直到永遠，再多愛我一點" },
+  { mv: { start: 181 }, live: { start: 180.5 }, text: "Ooh love me more", phonetic: "", translation: "喔，再多愛我一點" },
+  { mv: { start: 183 }, live: { start: 183 }, text: "지금처럼 love forever", phonetic: "基根姆秋隆 love forever", translation: "像現在這樣，永遠相愛" },
+
+  { mv: { start: 186 }, live: { start: 186 }, text: "Love me more", phonetic: "", translation: "再多愛我一點" },
+  { mv: { start: 187 }, live: { start: 187.5 }, text: "이대로만 love me more", phonetic: "伊代洛曼 love me more", translation: "就這樣，再多愛我一點" },
+  { mv: { start: 189, end: 193 }, live: { start: 189, end: 193 }, text: "영원히 계속될 꿈인 듯이", phonetic: "永沃恩希 給搜克堆爾 咕民 德希", translation: "就像一場會永遠延續的夢" },
+];
+
+function loveMeMoreCues(version) {
+  return loveMeMoreLyrics.map(({ text, phonetic, translation, [version]: timing }) => ({
+    ...timing, text, phonetic, translation,
+  }));
+}
+
 globalThis.karaokeSongs = [
   {
     "id": "apink-christmas-candlelight",
@@ -120,5 +188,41 @@ globalThis.karaokeSongs = [
       {"start": 173, "text": "설레는 마음 한 스푼", "phonetic": "瑟雷嫩 馬恩 韓 思噗恩", "translation": "加一匙心動"},
       {"start": 176, "text": "완벽한 우리 Christmas Recipe", "phonetic": "完標坎 烏里 Christmas Recipe", "translation": "我們完美的聖誕配方", "end": 180.5}
     ]
+  },
+  {
+    "id": "apink-love-me-more-mv",
+    "trackId": "apink-love-me-more",
+    "title": "Love Me More",
+    "artist": "Apink",
+    "album": "RE : LOVE",
+    "version": "官方 MV",
+    "youtubeId": "y2os26sMjOg",
+    "aliases": ["에이핑크", "RE:LOVE"],
+    "timingNote": "依官方 MV 字幕逐句對時，亮字進度依句長估算。",
+    "theme": {
+      "glow": "#654a73",
+      "background": "#211a30",
+      "panel": "#382a4b",
+      "accent": "#ffdfef"
+    },
+    "cues": loveMeMoreCues("mv")
+  },
+  {
+    "id": "apink-love-me-more-its-live",
+    "trackId": "apink-love-me-more",
+    "title": "Love Me More",
+    "artist": "Apink",
+    "album": "RE : LOVE",
+    "version": "it’s Live · Band LIVE",
+    "youtubeId": "iL0jeKQqQNk",
+    "aliases": ["에이핑크", "RE:LOVE", "it's live", "樂團現場版"],
+    "timingNote": "依現場畫面上的歌詞估算時間，練唱時可用 0.1 秒按鈕微調。",
+    "theme": {
+      "glow": "#793563",
+      "background": "#261528",
+      "panel": "#492440",
+      "accent": "#ffd3ec"
+    },
+    "cues": loveMeMoreCues("live")
   }
 ];

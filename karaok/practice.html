@@ -28,6 +28,7 @@
     <div id="practice" hidden>
       <h1 id="song-title"></h1>
       <p class="karaoke-meta" id="song-meta"></p>
+      <nav class="practice-versions" id="practice-versions" aria-label="同一首歌的影片版本" hidden></nav>
       <div class="video-frame">
         <iframe id="youtube-player" title="YouTube"
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
@@ -37,7 +38,8 @@
         <span id="status" role="status">正在連線至 YouTube…</span>
         <a id="youtube-link" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
       </div>
-      <karaoke-lyrics></karaoke-lyrics>
+      <p class="pending-lyrics" id="pending-lyrics" hidden>這個版本的歌詞待對時，可以先播放影片。</p>
+      <p class="karaoke-meta timing-note" id="timing-note" hidden></p>
     </div>
     <noscript>請啟用 JavaScript 以使用卡拉 OK 播放器。</noscript>
   </main>

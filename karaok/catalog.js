@@ -9,8 +9,11 @@
   const groups = new Map();
   for (const song of karaokeSongs) {
     const name = albumName(song);
-    if (!groups.has(name)) groups.set(name, []);
-    groups.get(name).push({
+    if (!groups.has(name)) groups.set(name, new Map());
+    const tracks = groups.get(name);
+    const trackId = song.trackId || song.id;
+    if (!tracks.has(trackId)) tracks.set(trackId, []);
+    tracks.get(trackId).push({
       song,
       keywords: normalize([song.title, song.artist, song.version, name, ...(song.aliases || [])].filter(Boolean).join(" ")),
     });
@@ -26,9 +29,11 @@
 
     for (const name of albums) {
       if (album.value && album.value !== name) continue;
-      const songs = groups.get(name).filter(({ keywords }) => terms.every(term => keywords.includes(term)));
-      if (!songs.length) continue;
-      matches += songs.length;
+      const tracks = [...groups.get(name).values()].filter(versions =>
+        versions.some(({ keywords }) => terms.every(term => keywords.includes(term)))
+      );
+      if (!tracks.length) continue;
+      matches += tracks.length;
 
       const section = document.createElement("section");
       section.className = "album-group";
@@ -37,13 +42,12 @@
       const list = document.createElement("ul");
       list.className = "song-list";
 
-      for (const { song } of songs) {
+      for (const versions of tracks) {
+        const { song } = versions[0];
         const item = document.createElement("li");
-        const link = document.createElement("a");
-        link.className = "song";
-        link.href = "practice.html?song=" + encodeURIComponent(song.id);
+        item.className = versions.length === 1 ? "song song-single" : "song";
         const glow = song.theme?.glow;
-        if (/^#[0-9a-f]{6}$/i.test(glow)) link.style.setProperty("--song-glow", glow);
+        if (/^#[0-9a-f]{6}$/i.test(glow)) item.style.setProperty("--song-glow", glow);
 
         const cover = document.createElement("div");
         cover.className = "song-cover";
@@ -59,17 +63,33 @@
 
         const body = document.createElement("div");
         body.className = "song-body";
-        const title = document.createElement("strong");
+        const title = document.createElement("h3");
         title.textContent = song.title;
         const meta = document.createElement("span");
         meta.className = "song-meta";
-        meta.textContent = [song.artist, song.version].filter(Boolean).join(" · ");
-        const action = document.createElement("span");
-        action.className = "song-action";
-        action.textContent = "開始練唱 →";
-        body.append(title, meta, action);
-        link.append(cover, body);
-        item.append(link);
+        meta.textContent = song.artist;
+        const versionList = document.createElement("ul");
+        versionList.className = "song-versions";
+
+        for (const { song: version } of versions) {
+          const row = document.createElement("li");
+          const link = document.createElement("a");
+          link.className = "song-version-link";
+          link.href = "practice.html?song=" + encodeURIComponent(version.id);
+          const name = document.createElement("span");
+          name.textContent = version.version || "練唱版";
+          const status = document.createElement("span");
+          status.className = "song-action";
+          const action = version.cues.length ? "開始練唱" : "歌詞待對時";
+          status.textContent = action + " →";
+          link.setAttribute("aria-label", [song.title, name.textContent, action].join(" · "));
+          link.append(name, status);
+          row.append(link);
+          versionList.append(row);
+        }
+
+        body.append(title, meta, versionList);
+        item.append(cover, body);
         list.append(item);
       }
 
@@ -77,7 +97,7 @@
       content.append(section);
     }
 
-    count.textContent = matches ? matches + " 個練唱版本" : "找不到符合的歌曲";
+    count.textContent = matches ? matches + " 首歌曲" : "找不到符合的歌曲";
     catalog.replaceChildren(content);
   }
 

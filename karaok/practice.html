@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1429">
+  <title>卡拉 OK 練唱｜Apink Panda</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="songs.js"></script>
+  <script defer src="lyrics.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body class="karaoke-page">
+  <a class="skip-link" href="#main">跳至內容</a>
+  <header class="site-header">
+    <nav class="site-nav wrap" aria-label="主要導覽">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>Apink <span class="brand-accent">Panda</span></span>
+      </a>
+      <a class="nav-back" href="./"><span aria-hidden="true">←</span> 回練唱歌單</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap practice-main">
+    <h1 id="missing" hidden>找不到這首歌</h1>
+    <div id="practice" hidden>
+      <h1 id="song-title"></h1>
+      <p class="karaoke-meta" id="song-meta"></p>
+      <div class="video-frame">
+        <iframe id="youtube-player" title="YouTube"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="player-note">
+        <span id="status" role="status">正在連線至 YouTube…</span>
+        <a id="youtube-link" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+      </div>
+      <karaoke-lyrics></karaoke-lyrics>
+    </div>
+    <noscript>請啟用 JavaScript 以使用卡拉 OK 播放器。</noscript>
+  </main>
+</body>
+</html>

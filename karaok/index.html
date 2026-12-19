@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1429">
+  <meta name="description" content="搜尋 Apink 卡拉空耳練唱歌單，跟著 YouTube 影片、同步歌詞與繁中空耳練唱。">
+  <title>卡拉 OK 練唱歌單｜Apink Panda</title>
+  <link rel="canonical" href="https://apink-panda.com/karaok/">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="songs.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body class="karaoke-page">
+  <a class="skip-link" href="#main">跳至內容</a>
+  <header class="site-header">
+    <nav class="site-nav wrap" aria-label="主要導覽">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>Apink <span class="brand-accent">Panda</span></span>
+      </a>
+      <a class="nav-back" href="../"><span aria-hidden="true">←</span> 回網站首頁</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap catalog-main">
+    <header class="catalog-intro">
+      <h1>卡拉 OK 練唱歌單</h1>
+      <p>選一首歌，跟著影片和同步歌詞練唱。繁中空耳與翻譯可各自開關。</p>
+    </header>
+
+    <div class="filters">
+      <label for="search">搜尋歌曲
+        <input id="search" type="search" placeholder="歌名、歌手、專輯或別名" autocomplete="off">
+      </label>
+      <label for="album">專輯
+        <select id="album"><option value="">全部專輯</option></select>
+      </label>
+    </div>
+    <p id="result-count" class="karaoke-meta" role="status"></p>
+    <div id="catalog"></div>
+    <noscript>請啟用 JavaScript 以瀏覽練唱歌單。</noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <p>© 2026 Apink Panda</p>
+      <p>Apink 粉絲自製網站</p>
+    </div>
+  </footer>
+</body>
+</html>
